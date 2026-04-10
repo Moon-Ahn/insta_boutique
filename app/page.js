@@ -58,7 +58,7 @@ export default function InstaCodeHub() {
             INSTA CODE
           </h1>
           <p className="text-slate-400 font-bold text-[10px] tracking-[0.4em] uppercase">
-            The Secret Cheat-Key for Your Feed
+            PREMIUM TOOLS FOR CREATORS
           </p>
         </header>
 
