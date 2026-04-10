@@ -35,7 +35,7 @@ export default function StoryStickerPage() {
   const [hsl, setHsl] = useState({ h: 0, s: 0, l: 0 });
   const [activeCategory, setActiveCategory] = useState('all');
   const [showAd, setShowAd] = useState(false);
-  const [adTimer, setAdTimer] = useState(5);
+  const [adTimer, setAdTimer] = useState(10);
   const [pendingSticker, setPendingSticker] = useState(null);
   const [toast, setToast] = useState({ show: false, msg: "", type: "check" });
   const canvasRef = useRef(null);
@@ -204,7 +204,7 @@ export default function StoryStickerPage() {
           {STICKER_FONTS.filter(f => activeCategory === 'all' || f.category.includes(activeCategory)).map((font, i) => (
             <div
               key={i}
-              onClick={() => { setPendingSticker(font.font); setShowAd(true); setAdTimer(5); }}
+              onClick={() => { setPendingSticker(font.font); setShowAd(true); setAdTimer(10); }}
               className={`sticker-preview group cursor-pointer flex items-center justify-center rounded-[2.5rem] border-2 border-dashed border-slate-100 p-12 relative overflow-hidden transition-all hover:border-pink-200 ${isWhiteMode ? 'bg-slate-600' : 'bg-white'}`}
             >
               <span
@@ -225,7 +225,7 @@ export default function StoryStickerPage() {
           <div className="fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-6 backdrop-blur-md font-jua">
             <div className="bg-white w-full max-w-sm rounded-[3rem] p-8 text-center shadow-2xl relative overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-1.5 bg-slate-50">
-                <div className="h-full bg-slate-900 transition-all duration-1000 ease-linear" style={{ width: `${((5 - adTimer) / 5) * 100}%` }}></div>
+                <div className="h-full bg-slate-900 transition-all duration-1000 ease-linear" style={{ width: `${((10 - adTimer) / 10) * 100}%` }}></div>
               </div>
               <h3 className="text-2xl font-black mb-1 italic">Sticker Ready!</h3>
               <p className="text-slate-400 text-xs mb-6">광고 확인 후 스티커를 저장할 수 있습니다.</p>

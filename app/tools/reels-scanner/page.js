@@ -19,9 +19,8 @@ export default function ReelsScannerPage() {
   const [progress, setProgress] = useState(0);
   const [score, setScore] = useState(0);
   const [rank, setRank] = useState('');
-  const [advice, setAdvice] = useState(''); // 조언 상태 추가
+  const [advice, setAdvice] = useState('');
 
-  // ... (extractReelsId 로직은 동일)
   const extractReelsId = (url) => {
     if (!url) return null;
     const regex = /\/(?:reels|reel|p)\/([A-Za-z0-9_-]+)/;
@@ -30,7 +29,6 @@ export default function ReelsScannerPage() {
     return (id && id.length >= 9) ? id : null;
   };
 
-  // 점수대별 조언 생성 로직
   const getViralAdvice = (score, checks) => {
     if (score >= 90) {
       return "현재 완벽한 상태입니다! 댓글 반응에 빠르게 대답하며 공유를 유도하세요. 지금 바로 업로드하기 가장 좋은 타이밍입니다.";
@@ -55,6 +53,8 @@ export default function ReelsScannerPage() {
     }
 
     setStep('loading');
+    setLogs([]); // 로그 초기화
+
     const simulationLogs = [
       `> 게이트웨이 연결 중...`,
       `> 릴스 ID 감지: ${reelsId}`,
@@ -66,6 +66,7 @@ export default function ReelsScannerPage() {
     ];
 
     let i = 0;
+    // 🚨 10초(10,000ms)를 로그 개수(7개)로 나누어 약 1430ms로 설정
     const interval = setInterval(() => {
       if (i < simulationLogs.length) {
         setLogs(prev => [...prev, simulationLogs[i]]);
@@ -74,7 +75,7 @@ export default function ReelsScannerPage() {
       } else {
         clearInterval(interval);
 
-        // 최종 점수 계산
+        // 최종 점수 계산 로직
         let finalScore = 48;
         if (checks.hook) finalScore += 18;
         if (checks.audio) finalScore += 15;
@@ -91,17 +92,15 @@ export default function ReelsScannerPage() {
         else if (finalScore >= 55) finalRank = "잠재력 충분함";
         setRank(finalRank);
 
-        // 맞춤 조언 설정
         setAdvice(getViralAdvice(finalScore, checks));
         setStep('result');
       }
-    }, 800);
+    }, 1430);
   };
 
   return (
     <div className="min-h-screen bg-white text-slate-900 font-jua p-4">
       <div className="max-w-md mx-auto min-h-screen flex flex-col">
-        {/* Header (동일) */}
         <header className="pt-10 mb-10 text-center relative">
           <button onClick={() => router.push('/')} className="absolute left-0 top-12 p-2 text-slate-400">
             <ChevronRight className="rotate-180 w-6 h-6" />
@@ -115,7 +114,6 @@ export default function ReelsScannerPage() {
 
         {step === 'setup' && (
           <div className="space-y-8 animate-in fade-in duration-500">
-            {/* ... 기존 Setup UI 동일 ... */}
             <div className="bg-slate-50 p-8 rounded-[2.5rem] space-y-6 border border-slate-100">
               <div className="space-y-4">
                 <input type="text" placeholder="릴스 링크 붙여넣기" value={url} onChange={(e)=>setUrl(e.target.value)} className="w-full bg-white border border-slate-100 rounded-2xl px-6 py-5 text-sm outline-none shadow-sm" />
@@ -131,8 +129,10 @@ export default function ReelsScannerPage() {
                   </button>
                 ))}
               </div>
-              <button onClick={startAnalysis} className="w-full py-6 rounded-[2rem] font-black text-xl text-white bg-slate-900 shadow-xl">분석 시작하기</button>
+              <button onClick={startAnalysis} className="w-full py-6 rounded-[2rem] font-black text-xl text-white bg-slate-900 shadow-xl active:scale-95 transition-all">분석 시작하기</button>
             </div>
+            {/* 하단 띠 배너 광고 */}
+            <div className="flex justify-center"><AdFit unit="DAN-nFTYhy0aNJA2tDnA" width="320" height="50" /></div>
           </div>
         )}
 
@@ -141,18 +141,18 @@ export default function ReelsScannerPage() {
             <div className="w-full max-w-xs h-2 bg-slate-100 rounded-full overflow-hidden mb-10">
               <div className="h-full bg-slate-900 transition-all duration-500" style={{ width: `${progress}%` }} />
             </div>
-            <h2 className="text-2xl font-black mb-8 italic uppercase">Scanning Pixels...</h2>
+            <h2 className="text-2xl font-black mb-6 italic uppercase tracking-tighter text-slate-900">Scanning Pixels...</h2>
 
-            {/* 🚨 300x250 광고 영역 */}
-            <div className="w-full flex justify-center items-center py-4 overflow-visible">
-              <div className="w-[300px] h-[250px] flex items-center justify-center overflow-visible">
+            {/* 🚨 300x250 고수익 광고 영역 (짤림 방지 컨테이너 적용) */}
+            <div className="w-full flex justify-center items-center py-4 overflow-visible mb-6">
+              <div className="w-[300px] h-[250px] flex items-center justify-center overflow-visible bg-slate-50 rounded-3xl border border-slate-100 shadow-inner">
                 <AdFit unit="DAN-SZOJBBnjob3QqBA6" width="300" height="250" />
               </div>
             </div>
 
             <div className="w-full max-w-xs bg-slate-900 rounded-3xl p-6 text-left h-32 overflow-y-auto shadow-2xl">
               {logs.map((log, i) => (
-                <div key={i} className="text-pink-500 font-mono text-[10px] mb-2 uppercase tracking-tighter italic">
+                <div key={i} className="text-pink-500 font-mono text-[10px] mb-2 uppercase tracking-tighter italic animate-pulse">
                   {log}
                 </div>
               ))}
@@ -166,24 +166,22 @@ export default function ReelsScannerPage() {
               <div className="p-10 text-center">
                 <span className="bg-slate-900 text-white text-[10px] px-4 py-1.5 rounded-full font-black uppercase italic mb-8 inline-block">Analysis Report</span>
                 <p className="text-pink-500 font-black text-xs tracking-widest mb-2 uppercase">@{username || 'anonymous'}</p>
-                <h3 className="text-3xl font-black tracking-tighter italic mb-10">{rank}</h3>
+                <h3 className="text-3xl font-black tracking-tighter italic mb-10 text-slate-900">{rank}</h3>
 
-                {/* 점수 차트 */}
                 <div className="relative w-48 h-48 mx-auto mb-10">
                   <svg className="w-full h-full -rotate-90">
                     <circle cx="96" cy="96" r="88" stroke="#f1f5f9" strokeWidth="14" fill="transparent" />
                     <circle cx="96" cy="96" r="88" stroke="#ec4899" strokeWidth="14" fill="transparent" strokeDasharray="553" strokeDashoffset={553 - (score / 100) * 553} strokeLinecap="round" className="transition-all duration-1000 ease-out" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-6xl font-black text-slate-900">{score}%</span>
+                    <span className="text-6xl font-black text-slate-900 tracking-tighter">{score}%</span>
                     <span className="text-[10px] font-bold text-slate-300 uppercase mt-2 tracking-widest">Viral Score</span>
                   </div>
                 </div>
 
-                {/* ⭐ 추가된 조언 섹션 ⭐ */}
                 <div className="bg-slate-900 rounded-[2rem] p-8 text-left relative overflow-hidden mb-6 shadow-xl">
                   <div className="absolute -right-4 -top-4 opacity-10">
-                    <Lightbulb size={100} />
+                    <Lightbulb size={100} color="white" />
                   </div>
                   <h5 className="text-pink-400 font-bold text-xs uppercase mb-3 flex items-center gap-2 italic tracking-widest">
                     <ArrowUpCircle size={16} /> Algorithm Tip
@@ -194,12 +192,11 @@ export default function ReelsScannerPage() {
                 </div>
               </div>
 
-              {/* 하단 버튼 영역 */}
               <div className="p-8 bg-slate-50/50 flex flex-col gap-3 border-t border-slate-50">
-                <button className="w-full py-5 bg-slate-900 text-white rounded-3xl font-black shadow-xl flex items-center justify-center gap-2">
+                <button className="w-full py-5 bg-slate-900 text-white rounded-3xl font-black shadow-xl flex items-center justify-center gap-2 active:scale-95 transition-all">
                   <Download size={20} /> 결과 저장하기
                 </button>
-                <button onClick={() => setStep('setup')} className="w-full py-4 text-slate-400 font-bold text-sm">
+                <button onClick={() => setStep('setup')} className="w-full py-4 text-slate-400 font-bold text-sm hover:text-slate-600 transition-colors">
                   다른 링크 분석하기
                 </button>
               </div>

@@ -90,7 +90,7 @@ export default function ColorDiagnosisPage() {
   const [images, setImages] = useState([]);
   const [analyzing, setAnalyzing] = useState(false);
   const [showAd, setShowAd] = useState(false);
-  const [adTimer, setAdTimer] = useState(5);
+  const [adTimer, setAdTimer] = useState(10);
   const [result, setResult] = useState(null);
   const fileInputRef = useRef(null);
 
@@ -317,7 +317,7 @@ export default function ColorDiagnosisPage() {
               onClick={() => {
                 setResult(null);
                 setImages([]);
-                setAdTimer(5);
+                setAdTimer(10);
               }}
               className="w-full mt-10 py-4 text-slate-300 font-bold hover:text-pink-500 transition-colors flex items-center justify-center gap-2"
             >

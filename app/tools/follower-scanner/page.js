@@ -27,7 +27,7 @@ export default function FollowerAnalyzerPage() {
   const [activeTab, setActiveTab] = useState('unfollowers');
   const [searchTerm, setSearchTerm] = useState('');
   const [progress, setProgress] = useState(0);
-  const [adSeconds, setAdSeconds] = useState(5);
+  const [adSeconds, setAdSeconds] = useState(10);
 
   const stats = useMemo(() => {
     const unfollowers = INITIAL_USERS.filter(u => !u.isFollowingBack);
