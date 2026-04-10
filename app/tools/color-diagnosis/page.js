@@ -225,20 +225,26 @@ export default function ColorDiagnosisPage() {
              </div>
 
              {/* 분석 대기 모달 (광고 포함) */}
-             {showAd && (
-               <div className="fixed inset-0 z-[100] bg-white/95 backdrop-blur-md flex flex-col items-center justify-center p-8 text-center animate-in fade-in duration-300">
-                 <div className="relative w-28 h-28 mb-12">
-                   <div className="absolute inset-0 border-4 border-slate-100 rounded-full" />
-                   <div className="absolute inset-0 border-4 border-slate-900 rounded-full border-t-transparent animate-spin" />
-                   <div className="absolute inset-0 flex items-center justify-center font-black text-3xl italic">{adTimer}</div>
-                 </div>
-                 <h3 className="text-2xl font-black mb-3 italic uppercase tracking-tighter">Analyzing Pixels...</h3>
-                 <p className="text-slate-400 mb-12 uppercase tracking-widest text-[10px] font-bold">정밀 분석 레포트를 생성하고 있습니다</p>
-                 <div className="w-full max-w-sm bg-white p-4 rounded-3xl shadow-2xl border border-slate-50">
-                   <AdFit unit="DAN-dSRVwXHWlgD47VzW" width="320" height="50" />
-                 </div>
-               </div>
-             )}
+                {showAd && (
+                  <div className="fixed inset-0 z-[100] bg-white/95 backdrop-blur-md flex items-center justify-center p-6">
+                    <div className="w-full max-w-sm flex flex-col items-center text-center">
+                      <div className="relative w-24 h-24 mb-8">
+                        <div className="absolute inset-0 border-4 border-slate-100 rounded-full" />
+                        <div className="absolute inset-0 border-4 border-slate-900 rounded-full border-t-transparent animate-spin" />
+                        <div className="absolute inset-0 flex items-center justify-center font-black text-2xl">{adTimer}</div>
+                      </div>
+                      <h3 className="text-xl font-black text-slate-900 mb-2 italic">ANALYZING PIXELS...</h3>
+                      <p className="text-slate-400 text-xs mb-10 uppercase tracking-widest font-medium font-sans">결과 리포트를 생성하고 있습니다.</p>
+
+                      {/* 🚨 300x250 광고 영역 */}
+                      <div className="w-full flex justify-center items-center py-4 overflow-visible">
+                        <div className="w-[300px] h-[250px] flex items-center justify-center overflow-visible">
+                          <AdFit unit="DAN-SZOJBBnjob3QqBA6" width="300" height="250" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
            </div>
         ) : (
           /* 결과 리포트 레이아웃 */

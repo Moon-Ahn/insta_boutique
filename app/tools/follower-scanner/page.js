@@ -143,18 +143,23 @@ export default function FollowerAnalyzerPage() {
         {step === 'ad' && (
           <div className="fixed inset-0 z-[100] bg-white/95 backdrop-blur-md flex items-center justify-center p-6">
             <div className="max-w-sm w-full bg-white border border-slate-50 rounded-[3rem] overflow-hidden shadow-2xl relative">
-              <div className="p-12 flex flex-col items-center text-center">
-                <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-8 relative">
-                   <Timer className="text-pink-500 w-10 h-10" />
+              <div className="p-10 flex flex-col items-center text-center">
+                <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-6 relative">
+                   <Timer className="text-pink-500 w-8 h-8" />
                    <div className="absolute inset-0 border-4 border-pink-500 border-t-transparent rounded-full animate-spin" />
                 </div>
                 <h3 className="text-2xl font-black mb-2 italic uppercase">Almost Done</h3>
                 <p className="text-slate-400 mb-8 text-sm">분석 결과가 {adSeconds}초 후에 공개됩니다.</p>
-                <div className="w-full bg-slate-50 p-4 rounded-2xl mb-4">
-                   <AdFit unit="DAN-dSRVwXHWlgD47VzW" width="320" height="50" />
+
+                {/* 🚨 300x250 광고 영역 */}
+                <div className="w-full flex justify-center items-center py-4 overflow-visible">
+                  <div className="w-[300px] h-[250px] flex items-center justify-center overflow-visible">
+                    <AdFit unit="DAN-SZOJBBnjob3QqBA6" width="300" height="250" />
+                  </div>
                 </div>
+
                 {adSeconds === 0 && (
-                  <button onClick={() => setStep('dashboard')} className="w-full py-4 bg-slate-900 text-white rounded-2xl font-black text-lg">
+                  <button onClick={() => setStep('dashboard')} className="w-full py-4 bg-slate-900 text-white rounded-2xl font-black text-lg animate-bounce">
                     결과 보기
                   </button>
                 )}

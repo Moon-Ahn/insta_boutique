@@ -137,14 +137,25 @@ export default function ReelsScannerPage() {
         )}
 
         {step === 'loading' && (
-          /* ... 기존 로딩 UI 동일 ... */
-          <div className="flex-1 flex flex-col items-center justify-center p-8 animate-in fade-in text-center">
-            <div className="w-full h-2 bg-slate-100 rounded-full mb-10 overflow-hidden">
-               <div className="h-full bg-slate-900" style={{width: `${progress}%`}} />
+          <div className="flex-1 flex flex-col items-center justify-center p-8 text-center animate-in fade-in">
+            <div className="w-full max-w-xs h-2 bg-slate-100 rounded-full overflow-hidden mb-10">
+              <div className="h-full bg-slate-900 transition-all duration-500" style={{ width: `${progress}%` }} />
             </div>
-            <h2 className="text-2xl font-black mb-8 italic uppercase">Scanning...</h2>
-            <div className="bg-slate-900 rounded-3xl p-6 w-full text-left h-40 overflow-y-auto">
-              {logs.map((log, i) => <div key={i} className="text-pink-500 font-mono text-[10px] mb-2">{log}</div>)}
+            <h2 className="text-2xl font-black mb-8 italic uppercase">Scanning Pixels...</h2>
+
+            {/* 🚨 300x250 광고 영역 */}
+            <div className="w-full flex justify-center items-center py-4 overflow-visible">
+              <div className="w-[300px] h-[250px] flex items-center justify-center overflow-visible">
+                <AdFit unit="DAN-SZOJBBnjob3QqBA6" width="300" height="250" />
+              </div>
+            </div>
+
+            <div className="w-full max-w-xs bg-slate-900 rounded-3xl p-6 text-left h-32 overflow-y-auto shadow-2xl">
+              {logs.map((log, i) => (
+                <div key={i} className="text-pink-500 font-mono text-[10px] mb-2 uppercase tracking-tighter italic">
+                  {log}
+                </div>
+              ))}
             </div>
           </div>
         )}
