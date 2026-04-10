@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 인스타 부티크: 완전한 화이트 톤으로 변경 */
+  --foreground-rgb: 15, 23, 42;
+  --background-start-rgb: 255, 255, 255;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@layer base {
+  * {
+    /* [핵심 수정] !important를 제거하여 다른 폰트 클래스가 작동하도록 허용 */
+    font-family: 'Jua', sans-serif;
+    word-break: keep-all;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  body {
+    /* 배경을 완전한 화이트로 설정 */
+    @apply bg-white text-slate-900 antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 스크롤바 숨기기 (모바일 앱 느낌 극대화) */
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  /* 부티크 스타일의 버튼 (Indigo -> Slate/Black) */
+  .btn-primary {
+    @apply py-4 bg-slate-900 text-white rounded-[1.5rem] font-black text-xl
+           transition-all active:scale-95 shadow-xl shadow-slate-100;
+  }
+
+  /* 도구 카드 공통 스타일 */
+  .tool-card {
+    @apply bg-white border border-slate-50 rounded-[2rem] p-6
+           transition-all hover:border-pink-100 hover:shadow-xl hover:shadow-slate-50;
+  }
+}
+
+/* 폰트 유틸리티 클래스 (로컬에서 폰트가 안 나오는 문제 해결) */
+@layer utilities {
+  .font-jua { font-family: 'Jua', sans-serif !important; }
+  .font-gothic { font-family: 'Nanum Gothic', sans-serif !important; }
+  .font-myeongjo { font-family: 'Nanum Myeongjo', serif !important; }
+  .font-gowunbatang { font-family: 'Gowun Batang', serif !important; }
+  .font-nanumpen { font-family: 'Nanum Pen Script', cursive !important; }
+  .font-gamja { font-family: 'Gamja Flower', cursive !important; }
+  .font-gowundodum { font-family: 'Gowun Dodum', sans-serif !important; }
+  .font-sunflower { font-family: 'Sunflower', sans-serif !important; }
+  .font-singleday { font-family: 'Single Day', cursive !important; }
+  .font-dokdo { font-family: 'East Sea Dokdo', cursive !important; }
+  .font-poorstory { font-family: 'Poor Story', cursive !important; }
+  .font-gaegu { font-family: 'Gaegu', cursive !important; }
+  .font-himelody { font-family: 'Hi Melody', cursive !important; }
+  .font-yeonsung { font-family: 'Yeon Sung', cursive !important; }
+  .font-dancing { font-family: 'Dancing Script', cursive !important; }
+  .font-pacifico { font-family: 'Pacifico', cursive !important; }
+  .font-satisfy { font-family: 'Satisfy', cursive !important; }
+
+  /* 스크롤 숨기기 유틸리티 */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* 애니메이션 */
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2.5s infinite ease-in-out;
+}
